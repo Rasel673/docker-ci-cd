@@ -1,0 +1,32 @@
+name: WebApp DevOps CI Pipeline
+
+# কখন এই পাইপলাইনটি চালু হবে (Triggers)
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ধাপ ১: GitHub থেকে আপনার কোড ডাউনলোড করা
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      # ধাপ ২: সব ব্যাশ স্ক্রিপ্টের সিনট্যাক্স ও পারমিশন চেক করা
+      - name: Validate Bash Scripts
+        run: |
+          chmod +x scripts/*.sh
+          for script in scripts/*.sh; do
+            echo "Checking syntax for $script..."
+            bash -n "$script"
+          done
+
+      # ধাপ ৩: Docker Compose ফাইলের গঠন যাচাই করা
+      - name: Validate Docker Compose Config
+        run: |
+          docker compose config --quiet
+          echo "✅ Docker Compose configuration is valid!"
