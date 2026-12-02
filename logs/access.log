@@ -1,0 +1,9 @@
+192.168.1.10 - GET /index.html 200
+10.0.0.45 - POST /api/login 401
+192.168.1.10 - GET /dashboard 200
+172.16.0.99 - GET /admin 403
+10.0.0.45 - POST /api/login 401
+10.0.0.45 - POST /api/login 500
+192.168.1.22 - GET /about 200
+172.16.0.99 - GET /wp-login.php 404
+
